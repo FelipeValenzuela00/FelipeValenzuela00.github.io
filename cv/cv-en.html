@@ -15,13 +15,13 @@
   <h1>Felipe Valenzuela</h1>
   <p class="role">Full-Stack Developer | Systems Analyst</p>
   <p class="contact">
-    <a href="mailto:valenzuela.felipe205@gmail.com">valenzuela.felipe205@gmail.com</a> <span class="sep">|</span> <a href="tel:+5491170311300">+54 9 11 7031-1300</a> <span class="sep">|</span> <a href="https://www.linkedin.com/in/felipe-valenzuelaa/">linkedin.com/in/felipe-valenzuelaa</a> <span class="sep">|</span> <a href="https://github.com/FelipeValenzuela00">github.com/FelipeValenzuela00</a> <span class="sep">|</span> <a href="https://felipevalenzuela00.github.io/">felipevalenzuela00.github.io</a> <span class="sep">|</span> Buenos Aires (CABA), Argentina
+    <a href="mailto:valenzuela.felipe205@gmail.com">valenzuela.felipe205@gmail.com</a> <span class="sep">|</span> <a href="https://www.linkedin.com/in/felipe-valenzuelaa/">linkedin.com/in/felipe-valenzuelaa</a> <span class="sep">|</span> <a href="https://github.com/FelipeValenzuela00">github.com/FelipeValenzuela00</a> <span class="sep">|</span> <a href="https://felipevalenzuela00.github.io/">felipevalenzuela00.github.io</a> <span class="sep">|</span> Buenos Aires (CABA), Argentina
   </p>
 </header>
 
 <section>
   <h2>Profile</h2>
-  <p>Full-stack developer (.NET, Node.js, React) who integrates AI into real products. I designed the backend of a multi-company finance platform with an AI assistant that never touches money, and of a platform that writes daily AI workday reports. English B2 (Cambridge), studying for C2.</p>
+  <p>Full-stack developer (.NET, Node.js, React) who integrates AI into real products. I designed the backend of a multi-company finance platform, deployed to the cloud, with an AI assistant that never touches money, and of a platform that writes daily AI workday reports. English B2 (Cambridge), studying for C2.</p>
 </section>
 
 <section>
@@ -30,7 +30,7 @@
     <dt>Languages and backend</dt><dd>C#, JavaScript, TypeScript, SQL, .NET 8, ASP.NET Core, Node.js, Express, REST APIs, JWT, OAuth 2.0</dd>
     <dt>Frontend and data</dt><dd>React, Next.js, Tailwind CSS, PostgreSQL, SQL Server, MongoDB, Entity Framework Core, Prisma</dd>
     <dt>AI</dt><dd>LLM integration (Anthropic, Gemini, NVIDIA NIM), model evaluation, output validation; learning Python (pytest, asyncio, pydantic)</dd>
-    <dt>Quality and DevOps</dt><dd>xUnit, Testcontainers, Jest, Vitest, Docker, GitHub Actions, Git</dd>
+    <dt>Quality and DevOps</dt><dd>xUnit, Testcontainers, Jest, Vitest, Docker, GitHub Actions (CI/CD), Render, Neon, Cloudflare Pages, Git</dd>
   </dl>
 </section>
 
@@ -41,11 +41,12 @@
     <div class="head"><h3>Asistente Financiero: AI-powered finance SaaS for small businesses</h3><span class="date">Jul 2026 – present</span></div>
     <p class="sub">Two-person project with Diego Scopetta. <a href="https://github.com/FelipeValenzuela00/AsistenteFinanciero">github.com/FelipeValenzuela00/AsistenteFinanciero</a></p>
     <ul>
-      <li>Designed the ASP.NET Core 8 backend with Clean Architecture: API, data model and CI with GitHub Actions. The project has over 800 automated tests (unit, integration against a real PostgreSQL with Testcontainers, and frontend).</li>
+      <li>Designed the ASP.NET Core 8 backend with Clean Architecture: API, data model and CI with GitHub Actions. The project has over 2,500 automated tests (unit, integration against a real PostgreSQL with Testcontainers, and frontend).</li>
+      <li>We deployed the beta to the cloud: Dockerized API on Render, PostgreSQL on Neon and frontend on Cloudflare Pages, with CI/CD on GitHub Actions (tests, image and migrations). It also takes transactions from Telegram, integrated through Make.</li>
       <li>Built multi-tenant isolation with PostgreSQL Row-Level Security and Clerk sync through signed, idempotent webhooks.</li>
       <li>Built balances that stay correct under concurrency (row locking) and atomic ARS/USD transfers, verified with a 20-parallel-expense test and a randomized invariant test.</li>
       <li>Designed an AI assistant that parses natural language but never touches money: it queues transactions for human approval and validates model output against the company’s catalog.</li>
-      <li>Put the AI behind a multi-provider adapter (Gemini, NVIDIA NIM, Anthropic) and built a custom model evaluation: per-field accuracy, latency, cost and manipulation resistance.</li>
+      <li>Put the AI behind a multi-provider adapter (Gemini, NVIDIA NIM, Anthropic) and built a custom model evaluation: per-field accuracy, latency, cost and manipulation resistance. Production runs on Claude Haiku.</li>
       <li>Built CSV statement import with duplicate detection, and monthly recurring expenses and income.</li>
     </ul>
     <p class="tech"><b>Stack:</b> C#, .NET 8, EF Core, PostgreSQL, React, TypeScript, Docker, GitHub Actions, xUnit, Testcontainers.</p>

@@ -15,13 +15,13 @@
   <h1>Felipe Valenzuela</h1>
   <p class="role">Desarrollador Full-Stack | Analista de Sistemas</p>
   <p class="contact">
-    <a href="mailto:valenzuela.felipe205@gmail.com">valenzuela.felipe205@gmail.com</a> <span class="sep">|</span> <a href="tel:+5491170311300">+54 9 11 7031-1300</a> <span class="sep">|</span> <a href="https://www.linkedin.com/in/felipe-valenzuelaa/">linkedin.com/in/felipe-valenzuelaa</a> <span class="sep">|</span> <a href="https://github.com/FelipeValenzuela00">github.com/FelipeValenzuela00</a> <span class="sep">|</span> <a href="https://felipevalenzuela00.github.io/">felipevalenzuela00.github.io</a> <span class="sep">|</span> Buenos Aires (CABA), Argentina
+    <a href="mailto:valenzuela.felipe205@gmail.com">valenzuela.felipe205@gmail.com</a> <span class="sep">|</span> <a href="https://www.linkedin.com/in/felipe-valenzuelaa/">linkedin.com/in/felipe-valenzuelaa</a> <span class="sep">|</span> <a href="https://github.com/FelipeValenzuela00">github.com/FelipeValenzuela00</a> <span class="sep">|</span> <a href="https://felipevalenzuela00.github.io/">felipevalenzuela00.github.io</a> <span class="sep">|</span> Buenos Aires (CABA), Argentina
   </p>
 </header>
 
 <section>
   <h2>Perfil</h2>
-  <p>Desarrollador full-stack (.NET, Node.js, React) que integra IA en productos reales. Diseñé el backend de una plataforma financiera multi-empresa con un asistente de IA que nunca toca el dinero, y el de una plataforma que genera informes diarios de la jornada con IA. Inglés B2 (Cambridge), cursando C2.</p>
+  <p>Desarrollador full-stack (.NET, Node.js, React) que integra IA en productos reales. Diseñé el backend de una plataforma financiera multi-empresa, desplegada en la nube, con un asistente de IA que nunca toca el dinero, y el de una plataforma que genera informes diarios de la jornada con IA. Inglés B2 (Cambridge), cursando C2.</p>
 </section>
 
 <section>
@@ -30,7 +30,7 @@
     <dt>Lenguajes y backend</dt><dd>C#, JavaScript, TypeScript, SQL, .NET 8, ASP.NET Core, Node.js, Express, REST APIs, JWT, OAuth 2.0</dd>
     <dt>Frontend y datos</dt><dd>React, Next.js, Tailwind CSS, PostgreSQL, SQL Server, MongoDB, Entity Framework Core, Prisma</dd>
     <dt>IA</dt><dd>Integración de LLMs (Anthropic, Gemini, NVIDIA NIM), evaluación de modelos, validación de salidas; aprendiendo Python (pytest, asyncio, pydantic)</dd>
-    <dt>Calidad y DevOps</dt><dd>xUnit, Testcontainers, Jest, Vitest, Docker, GitHub Actions, Git</dd>
+    <dt>Calidad y DevOps</dt><dd>xUnit, Testcontainers, Jest, Vitest, Docker, GitHub Actions (CI/CD), Render, Neon, Cloudflare Pages, Git</dd>
   </dl>
 </section>
 
@@ -41,11 +41,12 @@
     <div class="head"><h3>Asistente Financiero: plataforma SaaS de finanzas para pymes con IA</h3><span class="date">jul. 2026 – actualidad</span></div>
     <p class="sub">Proyecto en dúo con Diego Scopetta. <a href="https://github.com/FelipeValenzuela00/AsistenteFinanciero">github.com/FelipeValenzuela00/AsistenteFinanciero</a></p>
     <ul>
-      <li>Diseñé el backend en ASP.NET Core 8 con Clean Architecture: API, modelo de datos y CI con GitHub Actions. El proyecto suma más de 800 tests automatizados (unitarios, de integración contra PostgreSQL real con Testcontainers y de frontend).</li>
+      <li>Diseñé el backend en ASP.NET Core 8 con Clean Architecture: API, modelo de datos y CI con GitHub Actions. El proyecto suma más de 2.500 tests automatizados (unitarios, de integración contra PostgreSQL real con Testcontainers y de frontend).</li>
+      <li>Desplegamos la beta en la nube: API con Docker en Render, PostgreSQL en Neon y frontend en Cloudflare Pages, con CI/CD en GitHub Actions (tests, imagen y migraciones). Recibe movimientos también desde Telegram, integrado con Make.</li>
       <li>Implementé el aislamiento multi-empresa con Row-Level Security en PostgreSQL y la sincronización con Clerk por webhooks firmados e idempotentes.</li>
       <li>Construí saldos consistentes bajo concurrencia (bloqueo de filas) y transferencias atómicas entre ARS y USD; los verifiqué con tests de 20 gastos en paralelo y de invariante con operaciones aleatorias.</li>
       <li>Diseñé un asistente con IA que interpreta lenguaje natural pero nunca toca el dinero: carga movimientos en una bandeja que aprueba una persona y valida la salida del modelo contra el catálogo de la empresa.</li>
-      <li>Integré la IA detrás de un adapter multi-proveedor (Gemini, NVIDIA NIM, Anthropic) y armé una evaluación propia de modelos: precisión por campo, latencia, costo y resistencia a manipulación.</li>
+      <li>Integré la IA detrás de un adapter multi-proveedor (Gemini, NVIDIA NIM, Anthropic) y armé una evaluación propia de modelos: precisión por campo, latencia, costo y resistencia a manipulación. En producción usa Claude Haiku.</li>
       <li>Desarrollé la importación de extractos CSV con detección de duplicados y los gastos e ingresos fijos mensuales.</li>
     </ul>
     <p class="tech"><b>Tecnologías:</b> C#, .NET 8, EF Core, PostgreSQL, React, TypeScript, Docker, GitHub Actions, xUnit, Testcontainers.</p>
