@@ -265,12 +265,12 @@
       <article class="project">
         <h3>Asistente Financiero</h3>
         <p class="summary">
-          <span data-l="es">Finanzas para pymes argentinas en pesos y dólares, con saldos que siempre cierran y un asistente con IA que registra movimientos y responde consultas.</span>
-          <span data-l="en">Finance app for Argentine small businesses in pesos and dollars, with balances that always add up and an AI assistant that records transactions and answers questions.</span>
+          <span data-l="es">Finanzas para pymes argentinas en pesos y dólares, con saldos que siempre cierran y un asistente con IA que registra movimientos escritos en lenguaje natural, desde la web o Telegram, y responde consultas.</span>
+          <span data-l="en">Finance app for Argentine small businesses in pesos and dollars, with balances that always add up and an AI assistant that records transactions written in plain language, from the web or Telegram, and answers questions.</span>
         </p>
         <p class="context">
-          <span data-l="es">Producto en desarrollo con Diego Scopetta, en camino a su beta.</span>
-          <span data-l="en">Product in development with Diego Scopetta, heading to its beta.</span>
+          <span data-l="es">Desarrollado en equipo con Diego Scopetta. La beta ya está desplegada en la nube.</span>
+          <span data-l="en">Built as a team with Diego Scopetta. The beta is now deployed in the cloud.</span>
         </p>
         <figure>
           <video src="assets/af-asistente.mp4" poster="assets/af-asistente.jpg" width="960" height="540" muted loop playsinline controls preload="metadata" data-autoplay></video>
@@ -305,8 +305,8 @@
                 <span data-l="en">Designed the assistant so the AI never touches money: it interprets the text but only queues transactions in an inbox a person approves, and its output is validated against the company’s catalog before use.</span>
               </li>
               <li>
-                <span data-l="es">Integré la IA detrás de un adapter para cambiar de proveedor (Anthropic, Gemini, NVIDIA NIM) por configuración, y la evalúo con frases de uso real.</span>
-                <span data-l="en">Put the AI behind an adapter so the provider (Anthropic, Gemini, NVIDIA NIM) is a config change, and evaluate it against real-world phrases.</span>
+                <span data-l="es">Integré la IA detrás de un adapter para cambiar de proveedor (Anthropic, Gemini, NVIDIA NIM) por configuración, y la evalúo con frases de uso real. Con esa evaluación elegimos Claude Haiku para producción.</span>
+                <span data-l="en">Put the AI behind an adapter so the provider (Anthropic, Gemini, NVIDIA NIM) is a config change, and evaluate it against real-world phrases. That evaluation is how we picked Claude Haiku for production.</span>
               </li>
             </ul>
 
@@ -344,8 +344,8 @@
             <h4><span data-l="es">Cómo sé que funciona</span><span data-l="en">How I know it works</span></h4>
             <ul class="did">
               <li>
-                <span data-l="es">El proyecto tiene más de 800 tests automatizados: unitarios, de integración contra PostgreSQL real (Testcontainers) y de frontend.</span>
-                <span data-l="en">The project has over 800 automated tests: unit, integration against a real PostgreSQL (Testcontainers), and frontend.</span>
+                <span data-l="es">El proyecto tiene más de 2.500 tests automatizados: 1.582 en el backend (unitarios y de integración contra PostgreSQL real con Testcontainers) y 924 en el frontend.</span>
+                <span data-l="en">The project has over 2,500 automated tests: 1,582 on the backend (unit, and integration against a real PostgreSQL with Testcontainers) and 924 on the frontend.</span>
               </li>
               <li>
                 <span data-l="es">Escribí un test que lanza 20 gastos en paralelo sobre la misma cuenta y otro que aplica 50 operaciones aleatorias con semilla fija: en los dos, el saldo final siempre cuadra.</span>
@@ -356,16 +356,16 @@
                 <span data-l="en">I built a custom evaluation that measures, field by field, how well each model parses real-world phrases, plus latency, cost and resistance to manipulation. I run it before choosing or switching models.</span>
               </li>
               <li>
-                <span data-l="es">Cada PR pasa por CI con analizadores en modo estricto y migraciones probadas contra PostgreSQL.</span>
-                <span data-l="en">Every PR runs CI with strict analyzers and migrations tested against PostgreSQL.</span>
+                <span data-l="es">Cada PR pasa por CI con analizadores en modo estricto y migraciones probadas contra PostgreSQL. Al integrar, GitHub Actions construye la imagen Docker y aplica las migraciones en la nube.</span>
+                <span data-l="en">Every PR runs CI with strict analyzers and migrations tested against PostgreSQL. On merge, GitHub Actions builds the Docker image and applies migrations in the cloud.</span>
               </li>
             </ul>
 
             <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
             <ul class="did">
               <li>
-                <span data-l="es">A medir la IA en vez de suponer: la evaluación mostró que el modelo gratuito acierta la mayoría de las frases pero falla con las transferencias entre cuentas. Ahora sé qué mejorar en el prompt y qué pedirle al modelo de producción.</span>
-                <span data-l="en">To measure the AI instead of guessing: the evaluation showed the free model gets most phrases right but fails on transfers between accounts. Now I know what to fix in the prompt and what to require from the production model.</span>
+                <span data-l="es">A medir la IA en vez de suponer: la evaluación mostró que el modelo gratuito acertaba la mayoría de las frases pero fallaba con las transferencias entre cuentas. Eso nos dijo qué mejorar en el prompt y qué pedirle al modelo de producción antes de elegirlo.</span>
+                <span data-l="en">To measure the AI instead of guessing: the evaluation showed the free model got most phrases right but failed on transfers between accounts. That told us what to fix in the prompt and what to require from the production model before choosing it.</span>
               </li>
               <li>
                 <span data-l="es">El primer mes nos repartimos el trabajo por capas (yo el backend, Diego el frontend). Lo cambiamos pronto: desde entonces cada uno es dueño de una funcionalidad de punta a punta, y eso redujo las dependencias entre los dos.</span>
@@ -388,7 +388,8 @@
           </div>
           <div class="side">
             <h4>Stack</h4>
-            <p>.NET 8, EF Core, PostgreSQL, React, TypeScript, Docker, GitHub Actions.</p>
+            <p>.NET 8, EF Core, PostgreSQL, React, TypeScript, Docker, GitHub Actions, Claude Haiku.</p>
+            <p><span data-l="es">En la nube:</span><span data-l="en">In the cloud:</span> Render (API), Neon (PostgreSQL), Cloudflare Pages (front), Clerk.</p>
             <ul>
               <li><a href="https://github.com/FelipeValenzuela00/AsistenteFinanciero"><span data-l="es">Vitrina del proyecto (demos)</span><span data-l="en">Project showcase (demos)</span></a></li>
               <li><a href="https://github.com/FelipeValenzuela00/AsistenteFinanciero/blob/main/docs/arquitectura.md"><span data-l="es">Arquitectura</span><span data-l="en">Architecture</span></a></li>
